@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Best Ever Person 💙</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root { --blue: #0077b6; --light: #ade8f4; --dark: #023e8a; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--light); color: var(--dark); text-align: center; min-height: 100vh; overflow-x: hidden; }
+        
+        #lock-screen { position: fixed; inset: 0; background: linear-gradient(135deg, #00b4d8, #03045e); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; }
+        input, textarea { padding: 12px; border-radius: 15px; border: 2px solid var(--blue); margin: 10px; width: 260px; outline: none; text-align: center; font-size: 16px; }
+        
+        #main-content { display: none; padding: 20px; animation: fadeIn 1s; }
+        .page { display: none; padding: 30px; flex-direction: column; justify-content: center; align-items: center; min-height: 60vh; animation: fadeIn 0.8s; }
+
+        button { background: var(--blue); color: white; padding: 12px 25px; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; margin: 10px; transition: 0.3s; }
+        button:hover { background: var(--dark); transform: translateY(-2px); }
+        .back-btn { background: #555; font-size: 13px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        #player-wrapper { position: absolute; top: -1000px; visibility: hidden; }
+    </style>
+</head>
+<body onload="notifyOpening()">
+
+    <div id="player-wrapper"><div id="player"></div></div>
+
+    <div id="lock-screen">
+        <h1 style="font-size: 30px; margin-bottom: 5px;">To My Best Ever Person... 💙</h1>
+        <p>Password: 3 Letters you call me</p>
+        <input type="text" id="passInput" maxlength="3" placeholder="???">
+        <button onclick="checkPass()">Unlock My Heart</button>
+    </div>
+
+    <div id="main-content">
+        <h1>Hey You... 🌟</h1>
+        <button id="music-btn" onclick="playMusic()">🎵 Play Our Song 🎵</button>
+        <p style="margin-top: 20px; font-style: italic;">I have some things to ask you. Please be honest with me.</p>
+        <button onclick="showPage('q1')">Begin ➡️</button>
+    </div>
+
+    <div class="page" id="q1">
+        <h2>When is my Birthday? 🎂</h2>
+        <input type="text" id="ans1" placeholder="DD.MM.YYYY">
+        <button onclick="showPage('q2')">Next 💙</button>
+        <button class="back-btn" onclick="backToMain()">⬅ Back</button>
+    </div>
+
+    <div class="page" id="q2">
+        <h2>Did I ever hurt you? 🥺</h2>
+        <textarea id="ans2" placeholder="Tell me truly..."></textarea>
+        <button onclick="showPage('q3')">Next 💙</button>
+        <button class="back-btn" onclick="showPage('q1')">⬅ Back</button>
+    </div>
+
+    <div class="page" id="q3">
+        <h2>Is it okay if I leave you for your sake?</h2>
+        <textarea id="ans3" placeholder="Write your heart out..."></textarea>
+        <button onclick="showPage('q4')">Next 💙</button>
+        <button class="back-btn" onclick="showPage('q2')">⬅ Back</button>
+    </div>
+
+    <div class="page" id="q4">
+        <h2>I am so sorry... 🥀</h2>
+        <p style="max-width: 320px; line-height: 1.6;">Sorry for everything I did until now. I just want you to be happy, with or without me. I want to see you happy.</p>
+        <p><strong>Do you want to be happy? ❤️</strong></p>
+        <textarea id="ans4" placeholder="Your final thoughts..."></textarea>
+        <button onclick="finalSubmit()">Finish & Send 💙</button>
+        <button class="back-btn" onclick="showPage('q3')">⬅ Back</button>
+    </div>
+
+    <div class="page" id="final">
+        <h1>Forever Special 💙</h1>
+        <p>Everything you said is now with me. Thank you.</p>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        // EmailJS Initialization
+        (function(){
+            emailjs.init("IExQLgLRGYBTzxj"); 
+        })();
+
+        let player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0', width: '0', videoId: 'xodI4m1yGbY',
+                playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'xodI4m1yGbY' }
+            });
+        }
+        function playMusic() { if(player) { player.playVideo(); document.getElementById("music-btn").innerText = "🎶 Playing..."; } }
+
+        function notifyOpening() {
+            sendEmail("🌐 ALERT: Your Best Ever Person just opened the website!");
+        }
+
+        function checkPass() {
+            let pass = document.getElementById("passInput").value.toLowerCase();
+            // Password changed to 'maa'
+            if(pass === "maa") { 
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                sendEmail("✅ Password correct! Access granted.");
+            } else {
+                alert("Wrong password baby! ❌");
+                sendEmail("❌ Wrong password attempt: " + pass);
+            }
+        }
+
+        function showPage(id) {
+            document.getElementById("main-content").style.display = "none";
+            document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function backToMain() {
+            document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+            document.getElementById("main-content").style.display = "block";
+        }
+
+        function finalSubmit() {
+            let fullData = `
+                New Answers from Best Ever Person:
+                1. Birthday: ${document.getElementById("ans1").value}
+                2. Hurt: ${document.getElementById("ans2").value}
+                3. Leave: ${document.getElementById("ans3").value}
+                4. Happy: ${document.getElementById("ans4").value}
+            `;
+            sendEmail(fullData);
+            showPage('final');
+        }
+
+        function sendEmail(content) {
+            emailjs.send("service_1ygmmfc", "template_maug5dj", {
+                message: content,
+                to_name: "Hamrah"
+            });
+        }
+    </script>
+</body>
+</html>
